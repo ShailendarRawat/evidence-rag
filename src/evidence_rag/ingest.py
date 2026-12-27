@@ -11,9 +11,10 @@ from .loader import load_markdown
 
 def main(argv: list[str]) -> int:
     if len(argv) != 2:
-        print("usage: python -m evidence_rag.ingest <docs_dir>")
+        print("usage: python -m evidence_rag.ingest <fastapi_repo_dir>")
         return 2
-    docs = load_markdown(Path(argv[1]))
+    root = Path(argv[1])
+    docs = load_markdown(root / "docs" / "en" / "docs", root / "docs_src")
     chunks = [c for source, text in docs for c in chunk_document(source, text)]
     out = Path("data/chunks.jsonl")
     out.parent.mkdir(parents=True, exist_ok=True)
