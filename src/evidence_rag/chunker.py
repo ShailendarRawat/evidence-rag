@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 FENCE = "`" * 3
 HEADING = re.compile(r"^(#{1,4})\s+(.*?)\s*$")
-FRONT_MATTER = re.compile(r"\A---\n.*?\n---\n", re.S)
+FRONT_MATTER = re.compile(r"\A---\n.*?\n---\n", re.DOTALL)
 
 
 @dataclass(frozen=True)
