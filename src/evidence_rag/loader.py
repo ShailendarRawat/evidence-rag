@@ -34,7 +34,7 @@ def load_markdown(
     docs: list[tuple[str, str]] = []
     for path in sorted(docs_root.rglob("*.md")):
         rel = path.relative_to(docs_root).as_posix()
-        if rel in exclude:
+        if rel in exclude or path.name.startswith("_"):
             continue
         text = path.read_text(encoding="utf-8")
         if code_root is not None:

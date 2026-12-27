@@ -33,3 +33,9 @@ def test_excludes_release_notes(tmp_path):
     docs, code = make_corpus(tmp_path, "# T\nx\n")
     (docs / "release-notes.md").write_text("# R\nv1\n", encoding="utf-8")
     assert [source for source, _ in load_markdown(docs, code)] == ["a.md"]
+
+
+def test_excludes_underscore_files(tmp_path):
+    docs, code = make_corpus(tmp_path, "# T\nx\n")
+    (docs / "_llm-test.md").write_text("# L\ntest\n", encoding="utf-8")
+    assert [source for source, _ in load_markdown(docs, code)] == ["a.md"]
