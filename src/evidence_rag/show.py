@@ -22,6 +22,8 @@ def main(argv: list[str]) -> int:
         print(f"\n===== {qid}: {q.question}")
         print(f"expected: {list(q.expected_sources)}  must_include: {list(q.must_include)}\n")
         print(answer.text)
+        if answer.trace:
+            print("trace:\n  " + "\n  ".join(answer.trace))
         print("\ncited:")
         for chunk in answer.cited:
             print(f"  {chunk.source} > {clean_heading(chunk.heading)}")

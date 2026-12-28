@@ -40,6 +40,7 @@ class Result:
     prompt_tokens: int
     completion_tokens: int
     cached: bool
+    llm_calls: int
     seconds: float
 
 
@@ -114,6 +115,7 @@ def score(q: Question, answer: Answer, seconds: float = 0.0) -> Result:
         prompt_tokens=answer.usage.prompt_tokens,
         completion_tokens=answer.usage.completion_tokens,
         cached=answer.usage.cached,
+        llm_calls=answer.llm_calls,
         seconds=round(seconds, 2),
     )
 
@@ -137,6 +139,7 @@ def summarize(results: list[Result]) -> dict:
         "prompt_tokens": sum(r.prompt_tokens for r in results),
         "completion_tokens": sum(r.completion_tokens for r in results),
         "cached_calls": sum(1 for r in results if r.cached),
+        "llm_calls": sum(r.llm_calls for r in results),
         "avg_seconds_uncached": round(sum(fresh) / len(fresh), 2) if fresh else None,
     }
 
@@ -176,7 +179,22 @@ def build_naive() -> tuple[str, Callable[[str], Answer]]:
     return model, lambda question: answer_question(question, index, encoder, llm, model)
 
 
-SYSTEMS = {"naive": build_naive}
+def build_agent_system() -> tuple[str, Callable[[str], Answer]]:
+    from .agent import build_agent
+    from .embedder import Embedder
+    from .index import VectorIndex
+    from .llm import DEFAULT_MODEL, CachedLLM, GroqLLM
+
+    index = VectorIndex.load(Path("data/index"))
+    encoder = Embedder(index.model_name)
+    llm = CachedLLM(GroqLLM())
+    answer_model = os.environ.get("EVIDENCE_RAG_MODEL", DEFAULT_MODEL)
+    grader_model = os.environ.get("EVIDENCE_RAG_GRADER_MODEL", "openai/gpt-oss-20b")
+    ask = build_agent(index, encoder, llm, answer_model, grader_model)
+    return f"{answer_model} + {grader_model} (grader)", ask
+
+
+SYSTEMS = {"naive": build_naive, "agent": build_agent_system}
 
 
 def main(argv: list[str]) -> int:

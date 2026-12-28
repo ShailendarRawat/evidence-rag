@@ -6,6 +6,7 @@ dependencies = ["numpy", "httpx"]
 
 [project.optional-dependencies]
 embed = ["sentence-transformers"]
+agent = ["langgraph"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

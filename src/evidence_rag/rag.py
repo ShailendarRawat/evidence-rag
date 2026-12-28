@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Protocol
 
 import numpy as np
@@ -37,6 +37,8 @@ class Answer:
     invalid_citations: list[int]
     refused: bool
     usage: LLMResult
+    trace: list[str] = field(default_factory=list)
+    llm_calls: int = 1
 
 
 def clean_heading(heading: str) -> str:
@@ -63,6 +65,20 @@ def parse_citations(text: str, n_passages: int) -> tuple[list[int], list[int]]:
     return valid, invalid
 
 
+def make_answer(question: str, hits: list[tuple[Chunk, float]], result: LLMResult) -> Answer:
+    valid, invalid = parse_citations(result.text, len(hits))
+    refused = "can't find this in the documentation" in result.text.replace("\u2019", "'").lower()
+    return Answer(
+        question=question,
+        text=result.text,
+        retrieved=hits,
+        cited=[hits[n - 1][0] for n in valid],
+        invalid_citations=invalid,
+        refused=refused,
+        usage=result,
+    )
+
+
 def answer_question(
     question: str,
     index: VectorIndex,
@@ -73,14 +89,4 @@ def answer_question(
 ) -> Answer:
     hits = index.search(encoder.encode_query(question), k=k)
     result = llm.complete(SYSTEM, build_prompt(question, hits), model)
-    valid, invalid = parse_citations(result.text, len(hits))
-    refused = "can't find this in the documentation" in result.text.replace("’", "'").lower()
-    return Answer(
-        question=question,
-        text=result.text,
-        retrieved=hits,
-        cited=[hits[n - 1][0] for n in valid],
-        invalid_citations=invalid,
-        refused=refused,
-        usage=result,
-    )
+    return make_answer(question, hits, result)
