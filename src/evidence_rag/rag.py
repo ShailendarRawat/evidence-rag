@@ -17,9 +17,10 @@ SYSTEM = (
     "passages provided. Rules: (1) After every claim, cite the supporting passage number "
     "like [1]. (2) Never use knowledge from outside the passages. (3) If the passages do "
     f"not contain the answer, reply exactly: {REFUSAL} (4) Be concise; include code only "
-    "if a passage shows it."
+    "if a passage shows it. (5) Write citations with plain ASCII square brackets like [1], "
+    "never other bracket styles."
 )
-CITATION = re.compile(r"(?<!\w)\[(\d+)\]")
+CITATION = re.compile(r"(?<!\w)\[(\d+)\]|\u3010(\d+)\u3011")
 ANCHOR = re.compile(r"\s*\{\s*#[^}]*\}")
 
 
@@ -55,7 +56,7 @@ def parse_citations(text: str, n_passages: int) -> tuple[list[int], list[int]]:
     """Return (valid, invalid) citation numbers in order of first appearance."""
     valid: list[int] = []
     invalid: list[int] = []
-    for number in (int(m) for m in CITATION.findall(text)):
+    for number in (int(a or b) for a, b in CITATION.findall(text)):
         target = valid if 1 <= number <= n_passages else invalid
         if number not in target:
             target.append(number)

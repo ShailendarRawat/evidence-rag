@@ -71,3 +71,7 @@ def test_cache_avoids_second_call(tmp_path):
     assert not first.cached
     assert second.cached
     assert second.text == "x"
+
+
+def test_fullwidth_bracket_citations_are_parsed():
+    assert parse_citations("ok\u30102\u3011 and [1]", 4) == ([2, 1], [])
