@@ -69,7 +69,19 @@ def known_sources(path: Path = CHUNKS_PATH) -> set[str]:
         return {json.loads(line)["source"] for line in f if line.strip()}
 
 
-def validate(questions: list[Question], sources: set[str]) -> list[str]:
+def source_texts(path: Path = CHUNKS_PATH) -> dict[str, str]:
+    texts: dict[str, str] = {}
+    with path.open(encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                chunk = json.loads(line)
+                texts[chunk["source"]] = texts.get(chunk["source"], "") + "\n" + chunk["text"]
+    return texts
+
+
+def validate(
+    questions: list[Question], sources: set[str], texts: dict[str, str] | None = None
+) -> list[str]:
     problems: list[str] = []
     seen: set[str] = set()
     for q in questions:
@@ -83,6 +95,10 @@ def validate(questions: list[Question], sources: set[str]) -> list[str]:
         problems.extend(
             f"{q.id}: unknown source file {s}" for s in q.expected_sources if s not in sources
         )
+    for q in questions if texts else []:
+        for keyword in q.must_include:
+            if not any(keyword.lower() in texts.get(s, "").lower() for s in q.expected_sources):
+                problems.append(f"{q.id}: '{keyword}' not found in any expected source")
     return problems
 
 
@@ -199,7 +215,8 @@ SYSTEMS = {"naive": build_naive, "agent": build_agent_system}
 
 def main(argv: list[str]) -> int:
     questions = load_questions()
-    problems = validate(questions, known_sources())
+    texts = source_texts()
+    problems = validate(questions, set(texts), texts)
     if problems:
         print("\n".join(problems))
         return 1

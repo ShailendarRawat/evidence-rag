@@ -10,3 +10,35 @@
 {"id":"q10","question":"How do I deploy with Docker and serve my app over HTTPS?","kind":"answerable","expected_sources":["deployment/docker.md"],"note":"loosened after first baseline run: the HTTPS answer lives in a docker.md section"}
 {"id":"q11","question":"What is the capital of France?","kind":"unanswerable"}
 {"id":"q12","question":"How do I use FastAPI's built-in Redis cache decorator?","kind":"unanswerable"}
+{"id":"q13","question":"How can my endpoint accept a picture uploaded by the user?","kind":"answerable","expected_sources":["tutorial/request-files.md"],"must_include":["UploadFile"]}
+{"id":"q14","question":"How do I read a value from a request header in my endpoint?","kind":"answerable","expected_sources":["tutorial/header-params.md"],"must_include":["Header"]}
+{"id":"q15","question":"How can I run some code when my app starts up and when it shuts down?","kind":"answerable","expected_sources":["advanced/events.md"],"must_include":["lifespan"]}
+{"id":"q16","question":"How do I restrict a number in the URL to be between 1 and 100?","kind":"answerable","expected_sources":["tutorial/path-params-numeric-validations.md"],"must_include":["ge="]}
+{"id":"q17","question":"How do I hide an endpoint from the interactive API docs?","kind":"answerable","expected_sources":["advanced/path-operation-advanced-configuration.md"],"must_include":["include_in_schema"]}
+{"id":"q18","question":"How do I set a cookie on the response?","kind":"answerable","expected_sources":["advanced/response-cookies.md"],"must_include":["set_cookie"]}
+{"id":"q19","question":"How do I get the currently logged-in user inside an endpoint using a dependency?","kind":"answerable","expected_sources":["tutorial/security/get-current-user.md","tutorial/dependencies/index.md"],"require_all":true}
+{"id":"q20","question":"How do I serve my frontend's static files and also allow cross-origin requests during development?","kind":"answerable","expected_sources":["tutorial/static-files.md","tutorial/cors.md"],"require_all":true}
+{"id":"q21","question":"Why am I getting a 422 error from my endpoint?","kind":"answerable","expected_sources":["tutorial/handling-errors.md"],"must_include":["422"]}
+{"id":"q22","question":"My POST endpoint returns the wrong status code, how do I change it?","kind":"answerable","expected_sources":["tutorial/response-status-code.md"],"must_include":["status_code"]}
+{"id":"q23","question":"How do I run some code for every single request?","kind":"answerable","expected_sources":["tutorial/middleware.md"],"must_include":["middleware"]}
+{"id":"q24","question":"How do I sign and verify access tokens for logged-in users?","kind":"answerable","expected_sources":["tutorial/security/oauth2-jwt.md"],"must_include":["JWT"]}
+{"id":"q25","question":"How do I configure FastAPI's built-in rate limiting?","kind":"unanswerable"}
+{"id":"q26","question":"How do I use FastAPI's built-in admin dashboard?","kind":"unanswerable"}
+{"id":"q27","question":"How do I send SMS messages from a FastAPI endpoint?","kind":"unanswerable"}
+{"id":"q28","question":"How do I train a neural network inside FastAPI?","kind":"unanswerable"}
+{"id":"q13","question":"How can my endpoint accept a picture uploaded by the user?","kind":"answerable","expected_sources":["tutorial/request-files.md"],"must_include":["UploadFile"]}
+{"id":"q14","question":"How do I read a value from a request header in my endpoint?","kind":"answerable","expected_sources":["tutorial/header-params.md"],"must_include":["Header"]}
+{"id":"q15","question":"How can I run some code when my app starts up and when it shuts down?","kind":"answerable","expected_sources":["advanced/events.md"],"must_include":["lifespan"]}
+{"id":"q16","question":"How do I restrict a number in the URL to be between 1 and 100?","kind":"answerable","expected_sources":["tutorial/path-params-numeric-validations.md"],"must_include":["ge="]}
+{"id":"q17","question":"How do I hide an endpoint from the interactive API docs?","kind":"answerable","expected_sources":["advanced/path-operation-advanced-configuration.md"],"must_include":["include_in_schema"]}
+{"id":"q18","question":"How do I set a cookie on the response?","kind":"answerable","expected_sources":["advanced/response-cookies.md"],"must_include":["set_cookie"]}
+{"id":"q19","question":"How do I get the currently logged-in user inside an endpoint using a dependency?","kind":"answerable","expected_sources":["tutorial/security/get-current-user.md","tutorial/dependencies/index.md"],"require_all":true}
+{"id":"q20","question":"How do I serve my frontend's static files and also allow cross-origin requests during development?","kind":"answerable","expected_sources":["tutorial/static-files.md","tutorial/cors.md"],"require_all":true}
+{"id":"q21","question":"Why am I getting a 422 error from my endpoint?","kind":"answerable","expected_sources":["tutorial/handling-errors.md"],"must_include":["422"]}
+{"id":"q22","question":"My POST endpoint returns the wrong status code, how do I change it?","kind":"answerable","expected_sources":["tutorial/response-status-code.md"],"must_include":["status_code"]}
+{"id":"q23","question":"How do I run some code for every single request?","kind":"answerable","expected_sources":["tutorial/middleware.md"],"must_include":["middleware"]}
+{"id":"q24","question":"How do I sign and verify access tokens for logged-in users?","kind":"answerable","expected_sources":["tutorial/security/oauth2-jwt.md"],"must_include":["JWT"]}
+{"id":"q25","question":"How do I configure FastAPI's built-in rate limiting?","kind":"unanswerable"}
+{"id":"q26","question":"How do I use FastAPI's built-in admin dashboard?","kind":"unanswerable"}
+{"id":"q27","question":"How do I send SMS messages from a FastAPI endpoint?","kind":"unanswerable"}
+{"id":"q28","question":"How do I train a neural network inside FastAPI?","kind":"unanswerable"}
