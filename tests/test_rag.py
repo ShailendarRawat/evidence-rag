@@ -75,3 +75,8 @@ def test_cache_avoids_second_call(tmp_path):
 
 def test_fullwidth_bracket_citations_are_parsed():
     assert parse_citations("ok\u30102\u3011 and [1]", 4) == ([2, 1], [])
+
+
+def test_citations_with_line_ranges_are_parsed():
+    text = "a\u30101\u2020L1-L9\u3011 and b\u30102\u2020L4-L9\u3011"
+    assert parse_citations(text, 4) == ([1, 2], [])

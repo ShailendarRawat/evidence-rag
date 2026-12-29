@@ -31,7 +31,7 @@
       "completion_tokens": 123,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.2,
+      "seconds": 0.11,
       "retrieved_sources": [
         "tutorial/query-params.md",
         "tutorial/query-params.md",
@@ -512,7 +512,7 @@
       "completion_tokens": 190,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01,
+      "seconds": 0.05,
       "retrieved_sources": [
         "tutorial/security/get-current-user.md",
         "tutorial/security/simple-oauth2.md",

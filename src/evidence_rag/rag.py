@@ -20,7 +20,7 @@ SYSTEM = (
     "if a passage shows it. (5) Write citations with plain ASCII square brackets like [1], "
     "never other bracket styles."
 )
-CITATION = re.compile(r"(?<!\w)\[(\d+)\]|\u3010(\d+)\u3011")
+CITATION = re.compile(r"(?<!\w)\[(\d+)\]|\u3010(\d+)[^\u3011]*\u3011")
 ANCHOR = re.compile(r"\s*\{\s*#[^}]*\}")
 
 

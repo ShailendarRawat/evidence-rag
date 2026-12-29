@@ -3,9 +3,9 @@
   "model": "openai/gpt-oss-120b + openai/gpt-oss-20b (grader)",
   "summary": {
     "questions": 28,
-    "correct_rate": 0.786,
+    "correct_rate": 0.821,
     "retrieval_hit_rate": 0.864,
-    "citation_ok_rate": 0.773,
+    "citation_ok_rate": 0.818,
     "wrongly_refused_rate": 0.091,
     "correct_refusal_rate": 1.0,
     "invalid_citations": 0,
@@ -31,7 +31,7 @@
       "completion_tokens": 163,
       "cached": true,
       "llm_calls": 2,
-      "seconds": 0.19,
+      "seconds": 0.11,
       "retrieved_sources": [
         "tutorial/query-params.md",
         "tutorial/query-params.md",
@@ -61,7 +61,7 @@
       "completion_tokens": 664,
       "cached": true,
       "llm_calls": 6,
-      "seconds": 0.04,
+      "seconds": 0.03,
       "retrieved_sources": [
         "tutorial/security/first-steps.md",
         "tutorial/security/first-steps.md",
@@ -529,9 +529,9 @@
       "answer": "Use a path parameter with numeric constraints, e.g.:\n\n```python\nfrom typing import Annotated\nfrom fastapi import FastAPI, Path\n\napp = FastAPI()\n\n@app.get(\"/items/{item_id}\")\nasync def read_items(\n    item_id: Annotated[int, Path(ge=1, le=100, title=\"The ID of the item\")]\n):\n    return {\"item_id\": item_id}\n```\n\nThe `ge=1` ensures the value is **greater than or equal to 1**, and `le=100` ensures it is **less than or equal to 100**【1†L1-L9】【2†L4-L9】.",
       "refused": false,
       "retrieval_hit": true,
-      "citation_ok": false,
+      "citation_ok": true,
       "keyword_ok": true,
-      "correct": false,
+      "correct": true,
       "invalid_citations": 0,
       "prompt_tokens": 6877,
       "completion_tokens": 479,
@@ -546,7 +546,10 @@
         "tutorial/path-params.md",
         "tutorial/query-param-models.md"
       ],
-      "cited_sources": [],
+      "cited_sources": [
+        "tutorial/path-params-numeric-validations.md",
+        "tutorial/path-params-numeric-validations.md"
+      ],
       "trace": [
         "retrieve 'How do I restrict a number in the URL to be between 1 and 100?': best score 0.70",
         "grade: insufficient (missing upper bound (le=100) for path parameter.)",
