@@ -34,6 +34,10 @@ def main() -> int:
     print(f"hit@4 {hit4}/{n} ({hit4 / n:.0%})   hit@8 {hit8}/{n} ({hit8 / n:.0%})   "
           f"MRR {reciprocal / n:.3f}")
     print("\n".join(misses))
+    threshold = float(os.environ.get("EVIDENCE_RAG_MIN_HIT4", "0"))
+    if hit4 / n < threshold:
+        print(f"FAIL: hit@4 {hit4 / n:.2f} is below the required {threshold:.2f}")
+        return 1
     return 0
 
 
