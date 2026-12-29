@@ -11,9 +11,9 @@
     "invalid_citations": 0,
     "prompt_tokens": 106360,
     "completion_tokens": 8700,
-    "cached_calls": 25,
+    "cached_calls": 27,
     "llm_calls": 116,
-    "avg_seconds_uncached": 5.6
+    "avg_seconds_uncached": 0.01
   },
   "results": [
     {
@@ -31,7 +31,7 @@
       "completion_tokens": 163,
       "cached": true,
       "llm_calls": 2,
-      "seconds": 0.12
+      "seconds": 0.56
     },
     {
       "id": "q02",
@@ -48,7 +48,7 @@
       "completion_tokens": 664,
       "cached": true,
       "llm_calls": 6,
-      "seconds": 0.03
+      "seconds": 0.04
     },
     {
       "id": "q03",
@@ -269,7 +269,7 @@
       "completion_tokens": 234,
       "cached": true,
       "llm_calls": 6,
-      "seconds": 0.03
+      "seconds": 0.06
     },
     {
       "id": "q16",
@@ -286,7 +286,7 @@
       "completion_tokens": 479,
       "cached": true,
       "llm_calls": 6,
-      "seconds": 0.03
+      "seconds": 0.04
     },
     {
       "id": "q17",
@@ -354,7 +354,7 @@
       "completion_tokens": 499,
       "cached": true,
       "llm_calls": 6,
-      "seconds": 0.08
+      "seconds": 0.03
     },
     {
       "id": "q21",
@@ -371,7 +371,7 @@
       "completion_tokens": 400,
       "cached": true,
       "llm_calls": 6,
-      "seconds": 0.05
+      "seconds": 0.03
     },
     {
       "id": "q22",
@@ -422,7 +422,7 @@
       "completion_tokens": 599,
       "cached": true,
       "llm_calls": 6,
-      "seconds": 0.04
+      "seconds": 0.03
     },
     {
       "id": "q25",
@@ -471,9 +471,9 @@
       "invalid_citations": 0,
       "prompt_tokens": 5212,
       "completion_tokens": 211,
-      "cached": false,
+      "cached": true,
       "llm_calls": 6,
-      "seconds": 0.97
+      "seconds": 0.03
     },
     {
       "id": "q28",
@@ -488,9 +488,9 @@
       "invalid_citations": 0,
       "prompt_tokens": 5261,
       "completion_tokens": 226,
-      "cached": false,
+      "cached": true,
       "llm_calls": 6,
-      "seconds": 15.82
+      "seconds": 0.03
     }
   ]
 }
