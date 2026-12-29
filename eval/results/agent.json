@@ -2,18 +2,18 @@
   "system": "agent",
   "model": "openai/gpt-oss-120b + openai/gpt-oss-20b (grader)",
   "summary": {
-    "questions": 12,
-    "correct_rate": 0.833,
-    "retrieval_hit_rate": 0.9,
-    "citation_ok_rate": 0.9,
-    "wrongly_refused_rate": 0.0,
+    "questions": 28,
+    "correct_rate": 0.714,
+    "retrieval_hit_rate": 0.773,
+    "citation_ok_rate": 0.682,
+    "wrongly_refused_rate": 0.091,
     "correct_refusal_rate": 1.0,
     "invalid_citations": 0,
-    "prompt_tokens": 35833,
-    "completion_tokens": 3611,
-    "cached_calls": 2,
-    "llm_calls": 38,
-    "avg_seconds_uncached": 10.97
+    "prompt_tokens": 106360,
+    "completion_tokens": 8700,
+    "cached_calls": 25,
+    "llm_calls": 116,
+    "avg_seconds_uncached": 5.6
   },
   "results": [
     {
@@ -29,9 +29,9 @@
       "invalid_citations": 0,
       "prompt_tokens": 2583,
       "completion_tokens": 163,
-      "cached": false,
+      "cached": true,
       "llm_calls": 2,
-      "seconds": 0.62
+      "seconds": 0.12
     },
     {
       "id": "q02",
@@ -46,9 +46,9 @@
       "invalid_citations": 0,
       "prompt_tokens": 5789,
       "completion_tokens": 664,
-      "cached": false,
+      "cached": true,
       "llm_calls": 6,
-      "seconds": 11.3
+      "seconds": 0.03
     },
     {
       "id": "q03",
@@ -63,9 +63,9 @@
       "invalid_citations": 0,
       "prompt_tokens": 1689,
       "completion_tokens": 234,
-      "cached": false,
+      "cached": true,
       "llm_calls": 2,
-      "seconds": 5.75
+      "seconds": 0.01
     },
     {
       "id": "q04",
@@ -80,9 +80,9 @@
       "invalid_citations": 0,
       "prompt_tokens": 2221,
       "completion_tokens": 253,
-      "cached": false,
+      "cached": true,
       "llm_calls": 2,
-      "seconds": 7.58
+      "seconds": 0.01
     },
     {
       "id": "q05",
@@ -99,7 +99,7 @@
       "completion_tokens": 295,
       "cached": true,
       "llm_calls": 4,
-      "seconds": 0.06
+      "seconds": 0.02
     },
     {
       "id": "q06",
@@ -114,9 +114,9 @@
       "invalid_citations": 0,
       "prompt_tokens": 1175,
       "completion_tokens": 171,
-      "cached": false,
+      "cached": true,
       "llm_calls": 2,
-      "seconds": 4.89
+      "seconds": 0.01
     },
     {
       "id": "q07",
@@ -131,9 +131,9 @@
       "invalid_citations": 0,
       "prompt_tokens": 2761,
       "completion_tokens": 434,
-      "cached": false,
+      "cached": true,
       "llm_calls": 4,
-      "seconds": 18.71
+      "seconds": 0.02
     },
     {
       "id": "q08",
@@ -148,9 +148,9 @@
       "invalid_citations": 0,
       "prompt_tokens": 1393,
       "completion_tokens": 194,
-      "cached": false,
+      "cached": true,
       "llm_calls": 2,
-      "seconds": 6.66
+      "seconds": 0.01
     },
     {
       "id": "q09",
@@ -167,7 +167,7 @@
       "completion_tokens": 398,
       "cached": true,
       "llm_calls": 2,
-      "seconds": 0.05
+      "seconds": 0.01
     },
     {
       "id": "q10",
@@ -182,9 +182,9 @@
       "invalid_citations": 0,
       "prompt_tokens": 4901,
       "completion_tokens": 578,
-      "cached": false,
+      "cached": true,
       "llm_calls": 6,
-      "seconds": 34.19
+      "seconds": 0.03
     },
     {
       "id": "q11",
@@ -201,7 +201,7 @@
       "completion_tokens": 0,
       "cached": false,
       "llm_calls": 0,
-      "seconds": 0.07
+      "seconds": 0.01
     },
     {
       "id": "q12",
@@ -216,9 +216,281 @@
       "invalid_citations": 0,
       "prompt_tokens": 5711,
       "completion_tokens": 227,
+      "cached": true,
+      "llm_calls": 6,
+      "seconds": 0.03
+    },
+    {
+      "id": "q13",
+      "kind": "answerable",
+      "question": "How can my endpoint accept a picture uploaded by the user?",
+      "answer": "You can declare a parameter of type `UploadFile` in the path‑operation function and FastAPI will read the uploaded file for you.  \nImport `UploadFile` (and optionally `File`) from **fastapi**, then define the endpoint:\n\n```python\nfrom fastapi import FastAPI, UploadFile\n\napp = FastAPI()\n\n@app.post(\"/picture/\")\nasync def upload_picture(picture: UploadFile):\n    # you can access the raw file with picture.file\n    # e.g., contents = await picture.file.read()\n    return {\"filename\": picture.filename}\n```\n\nThe `UploadFile` parameter makes the endpoint accept a picture (or any file) sent by the client in a multipart/form‑data request. [1][6]",
+      "refused": false,
+      "retrieval_hit": true,
+      "citation_ok": true,
+      "keyword_ok": true,
+      "correct": true,
+      "invalid_citations": 0,
+      "prompt_tokens": 4557,
+      "completion_tokens": 438,
+      "cached": true,
+      "llm_calls": 6,
+      "seconds": 0.03
+    },
+    {
+      "id": "q14",
+      "kind": "answerable",
+      "question": "How do I read a value from a request header in my endpoint?",
+      "answer": "Use FastAPI’s `Header` parameter in the path‑operation function. Declare a function argument annotated with `Header` (optionally using `Annotated`) and give it a default value if it’s optional. FastAPI will read the value from the request’s headers and pass it to the function.\n\n```python\nfrom typing import Annotated\nfrom fastapi import FastAPI, Header\n\napp = FastAPI()\n\n@app.get(\"/items/\")\nasync def read_items(user_agent: Annotated[str | None, Header()] = None):\n    return {\"User-Agent\": user_agent}\n```\n\n[1]",
+      "refused": false,
+      "retrieval_hit": true,
+      "citation_ok": true,
+      "keyword_ok": true,
+      "correct": true,
+      "invalid_citations": 0,
+      "prompt_tokens": 2281,
+      "completion_tokens": 174,
+      "cached": true,
+      "llm_calls": 2,
+      "seconds": 0.01
+    },
+    {
+      "id": "q15",
+      "kind": "answerable",
+      "question": "How can I run some code when my app starts up and when it shuts down?",
+      "answer": "I can't find this in the documentation.",
+      "refused": true,
+      "retrieval_hit": false,
+      "citation_ok": false,
+      "keyword_ok": false,
+      "correct": false,
+      "invalid_citations": 0,
+      "prompt_tokens": 5199,
+      "completion_tokens": 234,
+      "cached": true,
+      "llm_calls": 6,
+      "seconds": 0.03
+    },
+    {
+      "id": "q16",
+      "kind": "answerable",
+      "question": "How do I restrict a number in the URL to be between 1 and 100?",
+      "answer": "Use a path parameter with numeric constraints, e.g.:\n\n```python\nfrom typing import Annotated\nfrom fastapi import FastAPI, Path\n\napp = FastAPI()\n\n@app.get(\"/items/{item_id}\")\nasync def read_items(\n    item_id: Annotated[int, Path(ge=1, le=100, title=\"The ID of the item\")]\n):\n    return {\"item_id\": item_id}\n```\n\nThe `ge=1` ensures the value is **greater than or equal to 1**, and `le=100` ensures it is **less than or equal to 100**【1†L1-L9】【2†L4-L9】.",
+      "refused": false,
+      "retrieval_hit": true,
+      "citation_ok": false,
+      "keyword_ok": true,
+      "correct": false,
+      "invalid_citations": 0,
+      "prompt_tokens": 6877,
+      "completion_tokens": 479,
+      "cached": true,
+      "llm_calls": 6,
+      "seconds": 0.03
+    },
+    {
+      "id": "q17",
+      "kind": "answerable",
+      "question": "How do I hide an endpoint from the interactive API docs?",
+      "answer": "I can't find this in the documentation.",
+      "refused": true,
+      "retrieval_hit": false,
+      "citation_ok": false,
+      "keyword_ok": false,
+      "correct": false,
+      "invalid_citations": 0,
+      "prompt_tokens": 4962,
+      "completion_tokens": 307,
+      "cached": true,
+      "llm_calls": 6,
+      "seconds": 0.03
+    },
+    {
+      "id": "q18",
+      "kind": "answerable",
+      "question": "How do I set a cookie on the response?",
+      "answer": "You can set a cookie by declaring a `Response` parameter in the path‑operation function and calling `set_cookie` on it:\n\n```python\nfrom fastapi import FastAPI, Response\n\napp = FastAPI()\n\n@app.post(\"/cookie-and-object/\")\ndef create_cookie(response: Response):\n    response.set_cookie(key=\"fakesession\", value=\"fake-cookie-session-value\")\n    return {\"message\": \"Come to the dark side, we have cookies\"}\n```\n\nFastAPI will take the temporary `Response` object, extract the cookie, and include it in the final response. [1]",
+      "refused": false,
+      "retrieval_hit": true,
+      "citation_ok": true,
+      "keyword_ok": true,
+      "correct": true,
+      "invalid_citations": 0,
+      "prompt_tokens": 2085,
+      "completion_tokens": 181,
+      "cached": true,
+      "llm_calls": 2,
+      "seconds": 0.01
+    },
+    {
+      "id": "q19",
+      "kind": "answerable",
+      "question": "How do I get the currently logged-in user inside an endpoint using a dependency?",
+      "answer": "Create a dependency (e.g., `get_current_user`) that receives the token from `oauth2_scheme`, decodes it, and returns a user model. Then declare a parameter in the endpoint annotated with `Depends(get_current_user)`. FastAPI will inject the current user when the endpoint is called.\n\n```python\nasync def get_current_user(token: Annotated[str, Depends(oauth2_scheme)]):\n    user = fake_decode_token(token)\n    return user\n\n@app.get(\"/users/me\")\nasync def read_users_me(\n    current_user: Annotated[User, Depends(get_current_user)]\n):\n    return current_user\n```\n\nThis pattern retrieves the logged‑in user inside the endpoint via the dependency injection system. [1]",
+      "refused": false,
+      "retrieval_hit": false,
+      "citation_ok": false,
+      "keyword_ok": true,
+      "correct": false,
+      "invalid_citations": 0,
+      "prompt_tokens": 2365,
+      "completion_tokens": 217,
+      "cached": true,
+      "llm_calls": 2,
+      "seconds": 0.01
+    },
+    {
+      "id": "q20",
+      "kind": "answerable",
+      "question": "How do I serve my frontend's static files and also allow cross-origin requests during development?",
+      "answer": "Use `app.frontend()` to serve the built static files, and add the Starlette CORS middleware so the frontend can be accessed from other origins while you develop.\n\n```python\nfrom fastapi import FastAPI\nfrom starlette.middleware.cors import CORSMiddleware\n\napp = FastAPI()\n\n# Serve the static build output (e.g., the “dist” folder)\napp.frontend(\"/\", directory=\"dist\")\n\n# Allow cross‑origin requests from any origin (adjust as needed)\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"*\"],          # or a list of allowed origins\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n```\n\n- `app.frontend()` serves the static files generated by your frontend build and checks them only when no normal route matches [1][3].  \n- `CORSMiddleware` is the provided CORS middleware you can import from Starlette and add to the FastAPI app [6].",
+      "refused": false,
+      "retrieval_hit": true,
+      "citation_ok": false,
+      "keyword_ok": true,
+      "correct": false,
+      "invalid_citations": 0,
+      "prompt_tokens": 3685,
+      "completion_tokens": 499,
+      "cached": true,
+      "llm_calls": 6,
+      "seconds": 0.08
+    },
+    {
+      "id": "q21",
+      "kind": "answerable",
+      "question": "Why am I getting a 422 error from my endpoint?",
+      "answer": "You are receiving a **422 Unprocessable Entity** because the request data does not pass FastAPI’s validation. When the request body contains invalid data FastAPI raises a `RequestValidationError`, whose default response uses status code 422 and includes the validation errors (and the received body) in the JSON response【4】.",
+      "refused": false,
+      "retrieval_hit": true,
+      "citation_ok": true,
+      "keyword_ok": true,
+      "correct": true,
+      "invalid_citations": 0,
+      "prompt_tokens": 6274,
+      "completion_tokens": 400,
+      "cached": true,
+      "llm_calls": 6,
+      "seconds": 0.05
+    },
+    {
+      "id": "q22",
+      "kind": "answerable",
+      "question": "My POST endpoint returns the wrong status code, how do I change it?",
+      "answer": "Set the status code you want the endpoint to return instead of the default.  \nYou can do this in two ways:\n\n1. **Declare the status code in the path‑operation decorator** – FastAPI will use that code for the response (and add it to the OpenAPI schema)【4】.  \n\n   ```python\n   from fastapi import FastAPI, status\n   from pydantic import BaseModel\n\n   app = FastAPI()\n\n   class Item(BaseModel):\n       name: str\n       description: str | None = None\n       price: float\n       tax: float | None = None\n       tags: set[str] = set()\n\n   @app.post(\"/items/\", status_code=status.HTTP_201_CREATED)   # ← set desired code\n   async def create_item(item: Item) -> Item:\n       return item\n   ```\n\n2. **Use a `Response` parameter (or a response object) inside the function** – declare `response: Response` and assign `response.status_code` to the code you need; the last assignment wins【1】.  \n\n   ```python\n   from fastapi import FastAPI, Response, status\n\n   app = FastAPI()\n\n   @app.post(\"/items/\")\n   async def create_item(item: dict, response: Response):\n       # some logic …\n       response.status_code = status.HTTP_201_CREATED   # ← change code dynamically\n       return item\n   ```\n\nEither approach will make the POST endpoint return the correct HTTP status code.",
+      "refused": false,
+      "retrieval_hit": false,
+      "citation_ok": false,
+      "keyword_ok": true,
+      "correct": false,
+      "invalid_citations": 0,
+      "prompt_tokens": 2345,
+      "completion_tokens": 382,
+      "cached": true,
+      "llm_calls": 2,
+      "seconds": 0.01
+    },
+    {
+      "id": "q23",
+      "kind": "answerable",
+      "question": "How do I run some code for every single request?",
+      "answer": "Add a middleware function to the FastAPI app.  \nA middleware receives each incoming **request**, can run code before the path operation, then calls `call_next(request)` to get the **response**, runs any post‑processing code, and returns the response. This code is executed for every single request.\n\n```python\nfrom fastapi import FastAPI, Request\n\napp = FastAPI()\n\n@app.middleware(\"http\")\nasync def my_middleware(request: Request, call_next):\n    # code to run before the request is handled\n    response = await call_next(request)\n    # code to run after the response is created\n    return response\n```\n\nThe middleware mechanism works for every request before any path operation and after the response is generated【1】【3】.",
+      "refused": false,
+      "retrieval_hit": true,
+      "citation_ok": true,
+      "keyword_ok": true,
+      "correct": true,
+      "invalid_citations": 0,
+      "prompt_tokens": 2667,
+      "completion_tokens": 345,
+      "cached": true,
+      "llm_calls": 4,
+      "seconds": 0.02
+    },
+    {
+      "id": "q24",
+      "kind": "answerable",
+      "question": "How do I sign and verify access tokens for logged-in users?",
+      "answer": "Use a JWT library (e.g., PyJWT) to create a signed token that contains the user data and an expiration claim, then decode and verify the signature when the token is received. The token is not encrypted, but because it is signed you can confirm it was issued by your server and detect any tampering [1]. First install the library:\n\n```console\n$ uv add pyjwt\n```\n\n(install `pyjwt[crypto]` if you need RSA/ECDSA support) [2].\n\nWhen a user logs in, encode a payload (e.g., `sub`, `exp`, etc.) with your secret key:\n\n```python\nimport jwt\nfrom datetime import datetime, timedelta\n\npayload = {\n    \"sub\": username,\n    \"exp\": datetime.utcnow() + timedelta(weeks=1)   # 1‑week expiration\n}\ntoken = jwt.encode(payload, SECRET_KEY, algorithm=\"HS256\")\n```\n\nReturn this token to the client. For each protected request, decode and verify it:\n\n```python\ndef verify_token(token: str):\n    try:\n        payload = jwt.decode(token, SECRET_KEY, algorithms=[\"HS256\"])\n        return payload[\"sub\"]          # authenticated user\n    except jwt.ExpiredSignatureError:\n        raise HTTPException(status_code=401, detail=\"Token expired\")\n    except jwt.InvalidTokenError:\n        raise HTTPException(status_code=401, detail=\"Invalid token\")\n```\n\nThe signature check ensures the token was issued by you and that any modification (e.g., changing the expiration) will be detected [1].",
+      "refused": false,
+      "retrieval_hit": true,
+      "citation_ok": true,
+      "keyword_ok": true,
+      "correct": true,
+      "invalid_citations": 0,
+      "prompt_tokens": 6018,
+      "completion_tokens": 599,
+      "cached": true,
+      "llm_calls": 6,
+      "seconds": 0.04
+    },
+    {
+      "id": "q25",
+      "kind": "unanswerable",
+      "question": "How do I configure FastAPI's built-in rate limiting?",
+      "answer": "I can't find this in the documentation.",
+      "refused": true,
+      "retrieval_hit": null,
+      "citation_ok": null,
+      "keyword_ok": null,
+      "correct": true,
+      "invalid_citations": 0,
+      "prompt_tokens": 5810,
+      "completion_tokens": 210,
+      "cached": true,
+      "llm_calls": 6,
+      "seconds": 0.03
+    },
+    {
+      "id": "q26",
+      "kind": "unanswerable",
+      "question": "How do I use FastAPI's built-in admin dashboard?",
+      "answer": "I can't find this in the documentation.",
+      "refused": true,
+      "retrieval_hit": null,
+      "citation_ok": null,
+      "keyword_ok": null,
+      "correct": true,
+      "invalid_citations": 0,
+      "prompt_tokens": 4929,
+      "completion_tokens": 187,
+      "cached": true,
+      "llm_calls": 6,
+      "seconds": 0.03
+    },
+    {
+      "id": "q27",
+      "kind": "unanswerable",
+      "question": "How do I send SMS messages from a FastAPI endpoint?",
+      "answer": "I can't find this in the documentation.",
+      "refused": true,
+      "retrieval_hit": null,
+      "citation_ok": null,
+      "keyword_ok": null,
+      "correct": true,
+      "invalid_citations": 0,
+      "prompt_tokens": 5212,
+      "completion_tokens": 211,
       "cached": false,
       "llm_calls": 6,
-      "seconds": 19.94
+      "seconds": 0.97
+    },
+    {
+      "id": "q28",
+      "kind": "unanswerable",
+      "question": "How do I train a neural network inside FastAPI?",
+      "answer": "I can't find this in the documentation.",
+      "refused": true,
+      "retrieval_hit": null,
+      "citation_ok": null,
+      "keyword_ok": null,
+      "correct": true,
+      "invalid_citations": 0,
+      "prompt_tokens": 5261,
+      "completion_tokens": 226,
+      "cached": false,
+      "llm_calls": 6,
+      "seconds": 15.82
     }
   ]
 }
