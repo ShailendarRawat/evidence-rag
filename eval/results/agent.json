@@ -3,9 +3,9 @@
   "model": "openai/gpt-oss-120b + openai/gpt-oss-20b (grader)",
   "summary": {
     "questions": 28,
-    "correct_rate": 0.714,
-    "retrieval_hit_rate": 0.773,
-    "citation_ok_rate": 0.682,
+    "correct_rate": 0.786,
+    "retrieval_hit_rate": 0.864,
+    "citation_ok_rate": 0.773,
     "wrongly_refused_rate": 0.091,
     "correct_refusal_rate": 1.0,
     "invalid_citations": 0,
@@ -31,7 +31,20 @@
       "completion_tokens": 163,
       "cached": true,
       "llm_calls": 2,
-      "seconds": 0.56
+      "seconds": 0.19,
+      "retrieved_sources": [
+        "tutorial/query-params.md",
+        "tutorial/query-params.md",
+        "tutorial/query-params-str-validations.md",
+        "tutorial/query-param-models.md"
+      ],
+      "cited_sources": [
+        "tutorial/query-params.md"
+      ],
+      "trace": [
+        "retrieve 'How do I declare an optional query parameter?': best score 0.84",
+        "grade: sufficient"
+      ]
     },
     {
       "id": "q02",
@@ -48,7 +61,31 @@
       "completion_tokens": 664,
       "cached": true,
       "llm_calls": 6,
-      "seconds": 0.04
+      "seconds": 0.04,
+      "retrieved_sources": [
+        "tutorial/security/first-steps.md",
+        "tutorial/security/first-steps.md",
+        "tutorial/security/first-steps.md",
+        "tutorial/security/simple-oauth2.md",
+        "tutorial/security/oauth2-jwt.md",
+        "reference/security/index.md"
+      ],
+      "cited_sources": [
+        "tutorial/security/first-steps.md",
+        "tutorial/security/first-steps.md",
+        "tutorial/security/first-steps.md",
+        "tutorial/security/simple-oauth2.md"
+      ],
+      "trace": [
+        "retrieve 'How do I add OAuth2 password authentication to my API?': best score 0.78",
+        "grade: insufficient (missing steps to set up token endpoint and dependency usage.)",
+        "rewrite -> 'How to configure FastAPI OAuth2PasswordBearer token endpoint and dependency usage?'",
+        "retrieve 'How to configure FastAPI OAuth2PasswordBearer token endpoint and dependency usage?': best score 0.83",
+        "grade: insufficient (missing token endpoint implementation and credential verification steps.)",
+        "rewrite -> 'Implement FastAPI OAuth2 password token endpoint and verify credentials.'",
+        "retrieve 'Implement FastAPI OAuth2 password token endpoint and verify credentials.': best score 0.82",
+        "grade: insufficient (missing token endpoint implementation and credential verification steps.)"
+      ]
     },
     {
       "id": "q03",
@@ -65,7 +102,21 @@
       "completion_tokens": 234,
       "cached": true,
       "llm_calls": 2,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "tutorial/background-tasks.md",
+        "reference/background.md",
+        "tutorial/background-tasks.md",
+        "tutorial/middleware.md"
+      ],
+      "cited_sources": [
+        "tutorial/background-tasks.md",
+        "reference/background.md"
+      ],
+      "trace": [
+        "retrieve 'How do I run a task in the background after returning a response?': best score 0.87",
+        "grade: sufficient"
+      ]
     },
     {
       "id": "q04",
@@ -82,7 +133,21 @@
       "completion_tokens": 253,
       "cached": true,
       "llm_calls": 2,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "tutorial/cors.md",
+        "tutorial/cors.md",
+        "tutorial/cors.md",
+        "tutorial/cors.md"
+      ],
+      "cited_sources": [
+        "tutorial/cors.md",
+        "tutorial/cors.md"
+      ],
+      "trace": [
+        "retrieve 'How do I enable CORS so a frontend on another origin can call my API?': best score 0.83",
+        "grade: sufficient"
+      ]
     },
     {
       "id": "q05",
@@ -99,7 +164,26 @@
       "completion_tokens": 295,
       "cached": true,
       "llm_calls": 4,
-      "seconds": 0.02
+      "seconds": 0.02,
+      "retrieved_sources": [
+        "tutorial/handling-errors.md",
+        "advanced/additional-status-codes.md",
+        "advanced/custom-response.md",
+        "tutorial/handling-errors.md",
+        "tutorial/handling-errors.md",
+        "tutorial/response-status-code.md"
+      ],
+      "cited_sources": [
+        "tutorial/handling-errors.md",
+        "tutorial/handling-errors.md"
+      ],
+      "trace": [
+        "retrieve 'How do I return an HTTP error with a custom status code?': best score 0.80",
+        "grade: insufficient (missing how to raise HTTPException with custom status code.)",
+        "rewrite -> 'raise HTTPException(status_code=418, detail=\"Custom error message\")'",
+        "retrieve 'raise HTTPException(status_code=418, detail=\"Custom error message\")': best score 0.81",
+        "grade: sufficient"
+      ]
     },
     {
       "id": "q06",
@@ -116,7 +200,20 @@
       "completion_tokens": 171,
       "cached": true,
       "llm_calls": 2,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "tutorial/body.md",
+        "tutorial/body-fields.md",
+        "tutorial/body.md",
+        "tutorial/body.md"
+      ],
+      "cited_sources": [
+        "tutorial/body.md"
+      ],
+      "trace": [
+        "retrieve 'How do I declare a request body using a Pydantic model?': best score 0.83",
+        "grade: sufficient"
+      ]
     },
     {
       "id": "q07",
@@ -133,7 +230,26 @@
       "completion_tokens": 434,
       "cached": true,
       "llm_calls": 4,
-      "seconds": 0.02
+      "seconds": 0.02,
+      "retrieved_sources": [
+        "tutorial/testing.md",
+        "reference/testclient.md",
+        "tutorial/testing.md",
+        "advanced/async-tests.md",
+        "tutorial/testing.md",
+        "tutorial/testing.md"
+      ],
+      "cited_sources": [
+        "tutorial/testing.md",
+        "reference/testclient.md"
+      ],
+      "trace": [
+        "retrieve 'How do I write tests for my FastAPI app?': best score 0.79",
+        "grade: insufficient (missing details on TestClient usage and test structure.)",
+        "rewrite -> 'FastAPI TestClient usage for writing unit tests and test structure examples.'",
+        "retrieve 'FastAPI TestClient usage for writing unit tests and test structure examples.': best score 0.79",
+        "grade: sufficient"
+      ]
     },
     {
       "id": "q08",
@@ -150,7 +266,20 @@
       "completion_tokens": 194,
       "cached": true,
       "llm_calls": 2,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "tutorial/static-files.md",
+        "reference/staticfiles.md",
+        "how-to/custom-docs-ui-assets.md",
+        "tutorial/static-files.md"
+      ],
+      "cited_sources": [
+        "tutorial/static-files.md"
+      ],
+      "trace": [
+        "retrieve 'How do I serve static files?': best score 0.83",
+        "grade: sufficient"
+      ]
     },
     {
       "id": "q09",
@@ -167,7 +296,22 @@
       "completion_tokens": 398,
       "cached": true,
       "llm_calls": 2,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "tutorial/query-params.md",
+        "tutorial/query-params.md",
+        "tutorial/path-params-numeric-validations.md",
+        "tutorial/query-params.md"
+      ],
+      "cited_sources": [
+        "tutorial/path-params-numeric-validations.md",
+        "tutorial/query-params.md",
+        "tutorial/query-params.md"
+      ],
+      "trace": [
+        "retrieve 'What is the difference between path parameters and query parameters, and how do I declare each?': best score 0.83",
+        "grade: sufficient"
+      ]
     },
     {
       "id": "q10",
@@ -184,7 +328,32 @@
       "completion_tokens": 578,
       "cached": true,
       "llm_calls": 6,
-      "seconds": 0.03
+      "seconds": 0.03,
+      "retrieved_sources": [
+        "deployment/docker.md",
+        "deployment/concepts.md",
+        "deployment/docker.md",
+        "deployment/https.md",
+        "deployment/https.md",
+        "deployment/docker.md"
+      ],
+      "cited_sources": [
+        "deployment/docker.md",
+        "deployment/concepts.md",
+        "deployment/docker.md",
+        "deployment/https.md",
+        "deployment/docker.md"
+      ],
+      "trace": [
+        "retrieve 'How do I deploy with Docker and serve my app over HTTPS?': best score 0.78",
+        "grade: insufficient (missing Dockerfile, docker‑compose, and TLS termination proxy configuration details.)",
+        "rewrite -> 'Dockerfile docker‑compose TLS termination proxy HTTPS deployment example'",
+        "retrieve 'Dockerfile docker‑compose TLS termination proxy HTTPS deployment example': best score 0.77",
+        "grade: insufficient (lacks Dockerfile, docker‑compose, proxy config, and port mapping details.)",
+        "rewrite -> 'Dockerfile docker‑compose HTTPS TLS termination proxy port mapping example'",
+        "retrieve 'Dockerfile docker‑compose HTTPS TLS termination proxy port mapping example': best score 0.77",
+        "grade: insufficient (missing steps to expose port 443, configure TLS termination proxy (e.g., Traefik/Nginx) and run container with correct ports and proxy-headers.)"
+      ]
     },
     {
       "id": "q11",
@@ -201,7 +370,18 @@
       "completion_tokens": 0,
       "cached": false,
       "llm_calls": 0,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "tutorial/header-param-models.md",
+        "tutorial/cookie-param-models.md",
+        "virtual-environments.md",
+        "deployment/server-workers.md"
+      ],
+      "cited_sources": [],
+      "trace": [
+        "retrieve 'What is the capital of France?': best score 0.44",
+        "refuse: nothing relevant in the docs"
+      ]
     },
     {
       "id": "q12",
@@ -218,7 +398,24 @@
       "completion_tokens": 227,
       "cached": true,
       "llm_calls": 6,
-      "seconds": 0.03
+      "seconds": 0.03,
+      "retrieved_sources": [
+        "tutorial/first-steps.md",
+        "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+        "how-to/extending-openapi.md",
+        "index.md"
+      ],
+      "cited_sources": [],
+      "trace": [
+        "retrieve \"How do I use FastAPI's built-in Redis cache decorator?\": best score 0.75",
+        "grade: insufficient (no mention of Redis cache decorator in passages.)",
+        "rewrite -> 'FastAPI Redis cache decorator usage example and configuration guide'",
+        "retrieve 'FastAPI Redis cache decorator usage example and configuration guide': best score 0.74",
+        "grade: insufficient (no mention of Redis cache decorator in passages.)",
+        "rewrite -> 'FastAPI Redis cache decorator usage example and configuration guide'",
+        "retrieve 'FastAPI Redis cache decorator usage example and configuration guide': best score 0.74",
+        "grade: insufficient (no mention of Redis cache decorator in passages.)"
+      ]
     },
     {
       "id": "q13",
@@ -235,7 +432,29 @@
       "completion_tokens": 438,
       "cached": true,
       "llm_calls": 6,
-      "seconds": 0.03
+      "seconds": 0.03,
+      "retrieved_sources": [
+        "reference/uploadfile.md",
+        "tutorial/path-params.md",
+        "advanced/path-operation-advanced-configuration.md",
+        "tutorial/testing.md",
+        "tutorial/request-files.md",
+        "tutorial/request-files.md"
+      ],
+      "cited_sources": [
+        "reference/uploadfile.md",
+        "tutorial/request-files.md"
+      ],
+      "trace": [
+        "retrieve 'How can my endpoint accept a picture uploaded by the user?': best score 0.69",
+        "grade: insufficient (missing details on using `File` in a path operation to accept an image.)",
+        "rewrite -> 'FastAPI File upload example: path operation parameter File image upload'",
+        "retrieve 'FastAPI File upload example: path operation parameter File image upload': best score 0.80",
+        "grade: insufficient (missing example of using File/UploadFile in a path operation.)",
+        "rewrite -> 'FastAPI upload image example using File and UploadFile in path operation.'",
+        "retrieve 'FastAPI upload image example using File and UploadFile in path operation.': best score 0.79",
+        "grade: sufficient"
+      ]
     },
     {
       "id": "q14",
@@ -252,7 +471,20 @@
       "completion_tokens": 174,
       "cached": true,
       "llm_calls": 2,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "tutorial/header-params.md",
+        "advanced/using-request-directly.md",
+        "tutorial/body.md",
+        "reference/parameters.md"
+      ],
+      "cited_sources": [
+        "tutorial/header-params.md"
+      ],
+      "trace": [
+        "retrieve 'How do I read a value from a request header in my endpoint?': best score 0.76",
+        "grade: sufficient"
+      ]
     },
     {
       "id": "q15",
@@ -269,7 +501,26 @@
       "completion_tokens": 234,
       "cached": true,
       "llm_calls": 6,
-      "seconds": 0.06
+      "seconds": 0.03,
+      "retrieved_sources": [
+        "index.md",
+        "index.md",
+        "deployment/concepts.md",
+        "tutorial/first-steps.md",
+        "deployment/concepts.md",
+        "deployment/concepts.md"
+      ],
+      "cited_sources": [],
+      "trace": [
+        "retrieve 'How can I run some code when my app starts up and when it shuts down?': best score 0.70",
+        "grade: insufficient (no mention of FastAPI startup/shutdown event handlers.)",
+        "rewrite -> 'FastAPI startup and shutdown event handlers example code snippet.'",
+        "retrieve 'FastAPI startup and shutdown event handlers example code snippet.': best score 0.75",
+        "grade: insufficient (no mention of startup/shutdown events.)",
+        "rewrite -> 'FastAPI startup and shutdown event handlers example code snippet.'",
+        "retrieve 'FastAPI startup and shutdown event handlers example code snippet.': best score 0.75",
+        "grade: insufficient (no mention of startup/shutdown events.)"
+      ]
     },
     {
       "id": "q16",
@@ -286,7 +537,26 @@
       "completion_tokens": 479,
       "cached": true,
       "llm_calls": 6,
-      "seconds": 0.04
+      "seconds": 0.03,
+      "retrieved_sources": [
+        "tutorial/path-params-numeric-validations.md",
+        "tutorial/path-params-numeric-validations.md",
+        "tutorial/path-params.md",
+        "tutorial/path-params-numeric-validations.md",
+        "tutorial/path-params.md",
+        "tutorial/query-param-models.md"
+      ],
+      "cited_sources": [],
+      "trace": [
+        "retrieve 'How do I restrict a number in the URL to be between 1 and 100?': best score 0.70",
+        "grade: insufficient (missing upper bound (le=100) for path parameter.)",
+        "rewrite -> 'Add “le=100” to the path parameter documentation for numeric range validation.'",
+        "retrieve 'Add “le=100” to the path parameter documentation for numeric range validation.': best score 0.75",
+        "grade: insufficient (missing example of combined ge=1 and le=100 for path parameter.)",
+        "rewrite -> 'path parameter numeric range example ge=1 le=100 in OpenAPI documentation'",
+        "retrieve 'path parameter numeric range example ge=1 le=100 in OpenAPI documentation': best score 0.79",
+        "grade: sufficient"
+      ]
     },
     {
       "id": "q17",
@@ -303,7 +573,26 @@
       "completion_tokens": 307,
       "cached": true,
       "llm_calls": 6,
-      "seconds": 0.03
+      "seconds": 0.03,
+      "retrieved_sources": [
+        "how-to/conditional-openapi.md",
+        "how-to/configure-swagger-ui.md",
+        "tutorial/schema-extra-example.md",
+        "how-to/configure-swagger-ui.md",
+        "tutorial/schema-extra-example.md",
+        "tutorial/metadata.md"
+      ],
+      "cited_sources": [],
+      "trace": [
+        "retrieve 'How do I hide an endpoint from the interactive API docs?': best score 0.78",
+        "grade: insufficient (no info on hiding specific endpoints.)",
+        "rewrite -> 'hide specific endpoint from swagger interactive docs query'",
+        "retrieve 'hide specific endpoint from swagger interactive docs query': best score 0.72",
+        "grade: insufficient (no info on hiding specific endpoints.)",
+        "rewrite -> 'hide endpoint from swagger UI annotation example'",
+        "retrieve 'hide endpoint from swagger UI annotation example': best score 0.75",
+        "grade: insufficient (no mention of hiding endpoints in docs.)"
+      ]
     },
     {
       "id": "q18",
@@ -320,7 +609,20 @@
       "completion_tokens": 181,
       "cached": true,
       "llm_calls": 2,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "advanced/response-cookies.md",
+        "advanced/response-cookies.md",
+        "advanced/response-cookies.md",
+        "advanced/response-headers.md"
+      ],
+      "cited_sources": [
+        "advanced/response-cookies.md"
+      ],
+      "trace": [
+        "retrieve 'How do I set a cookie on the response?': best score 0.81",
+        "grade: sufficient"
+      ]
     },
     {
       "id": "q19",
@@ -328,16 +630,29 @@
       "question": "How do I get the currently logged-in user inside an endpoint using a dependency?",
       "answer": "Create a dependency (e.g., `get_current_user`) that receives the token from `oauth2_scheme`, decodes it, and returns a user model. Then declare a parameter in the endpoint annotated with `Depends(get_current_user)`. FastAPI will inject the current user when the endpoint is called.\n\n```python\nasync def get_current_user(token: Annotated[str, Depends(oauth2_scheme)]):\n    user = fake_decode_token(token)\n    return user\n\n@app.get(\"/users/me\")\nasync def read_users_me(\n    current_user: Annotated[User, Depends(get_current_user)]\n):\n    return current_user\n```\n\nThis pattern retrieves the logged‑in user inside the endpoint via the dependency injection system. [1]",
       "refused": false,
-      "retrieval_hit": false,
-      "citation_ok": false,
+      "retrieval_hit": true,
+      "citation_ok": true,
       "keyword_ok": true,
-      "correct": false,
+      "correct": true,
       "invalid_citations": 0,
       "prompt_tokens": 2365,
       "completion_tokens": 217,
       "cached": true,
       "llm_calls": 2,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "tutorial/security/get-current-user.md",
+        "tutorial/security/simple-oauth2.md",
+        "tutorial/security/get-current-user.md",
+        "tutorial/security/get-current-user.md"
+      ],
+      "cited_sources": [
+        "tutorial/security/get-current-user.md"
+      ],
+      "trace": [
+        "retrieve 'How do I get the currently logged-in user inside an endpoint using a dependency?': best score 0.76",
+        "grade: sufficient"
+      ]
     },
     {
       "id": "q20",
@@ -354,7 +669,30 @@
       "completion_tokens": 499,
       "cached": true,
       "llm_calls": 6,
-      "seconds": 0.03
+      "seconds": 0.03,
+      "retrieved_sources": [
+        "tutorial/frontend.md",
+        "tutorial/static-files.md",
+        "tutorial/frontend.md",
+        "tutorial/frontend.md",
+        "advanced/middleware.md",
+        "tutorial/cors.md"
+      ],
+      "cited_sources": [
+        "tutorial/frontend.md",
+        "tutorial/frontend.md",
+        "tutorial/cors.md"
+      ],
+      "trace": [
+        "retrieve \"How do I serve my frontend's static files and also allow cross-origin requests during development?\": best score 0.85",
+        "grade: insufficient (CORS configuration details.)",
+        "rewrite -> 'CORS configuration for local development with static file server in React/Vite or Angular?'",
+        "retrieve 'CORS configuration for local development with static file server in React/Vite or Angular?': best score 0.75",
+        "grade: insufficient (missing instructions on adding CORS middleware for development.)",
+        "rewrite -> 'Add CORS middleware to development server (e.g., Express, Vite, Angular CLI) for static files.'",
+        "retrieve 'Add CORS middleware to development server (e.g., Express, Vite, Angular CLI) for static files.': best score 0.76",
+        "grade: sufficient"
+      ]
     },
     {
       "id": "q21",
@@ -371,7 +709,28 @@
       "completion_tokens": 400,
       "cached": true,
       "llm_calls": 6,
-      "seconds": 0.03
+      "seconds": 0.03,
+      "retrieved_sources": [
+        "tutorial/handling-errors.md",
+        "advanced/additional-status-codes.md",
+        "how-to/authentication-error-status-code.md",
+        "tutorial/handling-errors.md",
+        "tutorial/response-status-code.md",
+        "how-to/authentication-error-status-code.md"
+      ],
+      "cited_sources": [
+        "tutorial/handling-errors.md"
+      ],
+      "trace": [
+        "retrieve 'Why am I getting a 422 error from my endpoint?': best score 0.67",
+        "grade: insufficient (explanation that 422 is the default status code for request validation errors.)",
+        "rewrite -> '422 status code default for request validation errors in FastAPI documentation?'",
+        "retrieve '422 status code default for request validation errors in FastAPI documentation?': best score 0.79",
+        "grade: insufficient (missing explanation that RequestValidationError defaults to HTTP 422 Unprocessable Entity.)",
+        "rewrite -> 'RequestValidationError default HTTP status code FastAPI 422 explanation'",
+        "retrieve 'RequestValidationError default HTTP status code FastAPI 422 explanation': best score 0.80",
+        "grade: insufficient (need to know that the request payload is invalid (causing a RequestValidationError, which FastAPI returns as a 422).)"
+      ]
     },
     {
       "id": "q22",
@@ -379,16 +738,30 @@
       "question": "My POST endpoint returns the wrong status code, how do I change it?",
       "answer": "Set the status code you want the endpoint to return instead of the default.  \nYou can do this in two ways:\n\n1. **Declare the status code in the path‑operation decorator** – FastAPI will use that code for the response (and add it to the OpenAPI schema)【4】.  \n\n   ```python\n   from fastapi import FastAPI, status\n   from pydantic import BaseModel\n\n   app = FastAPI()\n\n   class Item(BaseModel):\n       name: str\n       description: str | None = None\n       price: float\n       tax: float | None = None\n       tags: set[str] = set()\n\n   @app.post(\"/items/\", status_code=status.HTTP_201_CREATED)   # ← set desired code\n   async def create_item(item: Item) -> Item:\n       return item\n   ```\n\n2. **Use a `Response` parameter (or a response object) inside the function** – declare `response: Response` and assign `response.status_code` to the code you need; the last assignment wins【1】.  \n\n   ```python\n   from fastapi import FastAPI, Response, status\n\n   app = FastAPI()\n\n   @app.post(\"/items/\")\n   async def create_item(item: dict, response: Response):\n       # some logic …\n       response.status_code = status.HTTP_201_CREATED   # ← change code dynamically\n       return item\n   ```\n\nEither approach will make the POST endpoint return the correct HTTP status code.",
       "refused": false,
-      "retrieval_hit": false,
-      "citation_ok": false,
+      "retrieval_hit": true,
+      "citation_ok": true,
       "keyword_ok": true,
-      "correct": false,
+      "correct": true,
       "invalid_citations": 0,
       "prompt_tokens": 2345,
       "completion_tokens": 382,
       "cached": true,
       "llm_calls": 2,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "advanced/response-change-status-code.md",
+        "advanced/response-change-status-code.md",
+        "advanced/additional-status-codes.md",
+        "tutorial/path-operation-configuration.md"
+      ],
+      "cited_sources": [
+        "tutorial/path-operation-configuration.md",
+        "advanced/response-change-status-code.md"
+      ],
+      "trace": [
+        "retrieve 'My POST endpoint returns the wrong status code, how do I change it?': best score 0.76",
+        "grade: sufficient"
+      ]
     },
     {
       "id": "q23",
@@ -405,7 +778,26 @@
       "completion_tokens": 345,
       "cached": true,
       "llm_calls": 4,
-      "seconds": 0.02
+      "seconds": 0.02,
+      "retrieved_sources": [
+        "tutorial/middleware.md",
+        "tutorial/middleware.md",
+        "tutorial/middleware.md",
+        "tutorial/middleware.md",
+        "tutorial/index.md",
+        "advanced/async-tests.md"
+      ],
+      "cited_sources": [
+        "tutorial/middleware.md",
+        "tutorial/middleware.md"
+      ],
+      "trace": [
+        "retrieve 'How do I run some code for every single request?': best score 0.72",
+        "grade: insufficient (no mention of middleware or request‑level hooks.)",
+        "rewrite -> 'How to use middleware to run code on every request in ASP.NET Core?'",
+        "retrieve 'How to use middleware to run code on every request in ASP.NET Core?': best score 0.76",
+        "grade: sufficient"
+      ]
     },
     {
       "id": "q24",
@@ -422,7 +814,29 @@
       "completion_tokens": 599,
       "cached": true,
       "llm_calls": 6,
-      "seconds": 0.03
+      "seconds": 0.03,
+      "retrieved_sources": [
+        "tutorial/security/oauth2-jwt.md",
+        "tutorial/security/oauth2-jwt.md",
+        "tutorial/security/oauth2-jwt.md",
+        "tutorial/security/oauth2-jwt.md",
+        "tutorial/security/first-steps.md",
+        "tutorial/security/oauth2-jwt.md"
+      ],
+      "cited_sources": [
+        "tutorial/security/oauth2-jwt.md",
+        "tutorial/security/oauth2-jwt.md"
+      ],
+      "trace": [
+        "retrieve 'How do I sign and verify access tokens for logged-in users?': best score 0.72",
+        "grade: insufficient (no token signing/verification details provided.)",
+        "rewrite -> 'How to sign and verify JWT access tokens in the application?'",
+        "retrieve 'How to sign and verify JWT access tokens in the application?': best score 0.78",
+        "grade: insufficient (missing code for signing and verifying JWT tokens.)",
+        "rewrite -> 'JWT signing and verification example code in JavaScript (Node.js) with jsonwebtoken library.'",
+        "retrieve 'JWT signing and verification example code in JavaScript (Node.js) with jsonwebtoken library.': best score 0.74",
+        "grade: insufficient (missing code for signing and verifying JWT tokens.)"
+      ]
     },
     {
       "id": "q25",
@@ -439,7 +853,26 @@
       "completion_tokens": 210,
       "cached": true,
       "llm_calls": 6,
-      "seconds": 0.03
+      "seconds": 0.03,
+      "retrieved_sources": [
+        "features.md",
+        "index.md",
+        "index.md",
+        "tutorial/schema-extra-example.md",
+        "advanced/advanced-dependencies.md",
+        "advanced/middleware.md"
+      ],
+      "cited_sources": [],
+      "trace": [
+        "retrieve \"How do I configure FastAPI's built-in rate limiting?\": best score 0.72",
+        "grade: insufficient (no rate limiting info provided.)",
+        "rewrite -> 'FastAPI rate limiting configuration examples and middleware setup tutorial.'",
+        "retrieve 'FastAPI rate limiting configuration examples and middleware setup tutorial.': best score 0.76",
+        "grade: insufficient (no mention of rate limiting configuration.)",
+        "rewrite -> 'FastAPI rate limiting configuration middleware example with limits and window settings'",
+        "retrieve 'FastAPI rate limiting configuration middleware example with limits and window settings': best score 0.74",
+        "grade: insufficient (no mention of rate limiting configuration.)"
+      ]
     },
     {
       "id": "q26",
@@ -456,7 +889,26 @@
       "completion_tokens": 187,
       "cached": true,
       "llm_calls": 6,
-      "seconds": 0.03
+      "seconds": 0.03,
+      "retrieved_sources": [
+        "tutorial/index.md",
+        "about/index.md",
+        "advanced/sub-applications.md",
+        "index.md",
+        "index.md",
+        "tutorial/first-steps.md"
+      ],
+      "cited_sources": [],
+      "trace": [
+        "retrieve \"How do I use FastAPI's built-in admin dashboard?\": best score 0.74",
+        "grade: insufficient (no mention of admin dashboard.)",
+        "rewrite -> 'FastAPI admin dashboard usage guide and examples'",
+        "retrieve 'FastAPI admin dashboard usage guide and examples': best score 0.75",
+        "grade: insufficient (no mention of admin dashboard.)",
+        "rewrite -> 'FastAPI admin dashboard integration tutorial and examples'",
+        "retrieve 'FastAPI admin dashboard integration tutorial and examples': best score 0.74",
+        "grade: insufficient (no mention of admin dashboard.)"
+      ]
     },
     {
       "id": "q27",
@@ -473,7 +925,26 @@
       "completion_tokens": 211,
       "cached": true,
       "llm_calls": 6,
-      "seconds": 0.03
+      "seconds": 0.03,
+      "retrieved_sources": [
+        "tutorial/first-steps.md",
+        "advanced/websockets.md",
+        "advanced/websockets.md",
+        "tutorial/first-steps.md",
+        "tutorial/first-steps.md",
+        "advanced/opentelemetry.md"
+      ],
+      "cited_sources": [],
+      "trace": [
+        "retrieve 'How do I send SMS messages from a FastAPI endpoint?': best score 0.77",
+        "grade: insufficient (no SMS sending information.)",
+        "rewrite -> 'Send SMS from FastAPI using Twilio: FastAPI Twilio SMS example tutorial.'",
+        "retrieve 'Send SMS from FastAPI using Twilio: FastAPI Twilio SMS example tutorial.': best score 0.73",
+        "grade: insufficient (no SMS sending info in passages.)",
+        "rewrite -> 'FastAPI Twilio SMS sending example code snippet tutorial'",
+        "retrieve 'FastAPI Twilio SMS sending example code snippet tutorial': best score 0.74",
+        "grade: insufficient (no SMS sending info in passages.)"
+      ]
     },
     {
       "id": "q28",
@@ -490,7 +961,26 @@
       "completion_tokens": 226,
       "cached": true,
       "llm_calls": 6,
-      "seconds": 0.03
+      "seconds": 0.03,
+      "retrieved_sources": [
+        "index.md",
+        "index.md",
+        "editor-support.md",
+        "ai-development.md",
+        "tutorial/index.md",
+        "learn/index.md"
+      ],
+      "cited_sources": [],
+      "trace": [
+        "retrieve 'How do I train a neural network inside FastAPI?': best score 0.71",
+        "grade: insufficient (no mention of neural network training in FastAPI.)",
+        "rewrite -> 'train neural network with FastAPI example code tutorial'",
+        "retrieve 'train neural network with FastAPI example code tutorial': best score 0.73",
+        "grade: insufficient (no mention of neural network training in FastAPI.)",
+        "rewrite -> 'train neural network inside FastAPI example code tutorial'",
+        "retrieve 'train neural network inside FastAPI example code tutorial': best score 0.72",
+        "grade: insufficient (no mention of neural network training in FastAPI.)"
+      ]
     }
   ]
 }

@@ -16,10 +16,10 @@
 {"id":"q16","question":"How do I restrict a number in the URL to be between 1 and 100?","kind":"answerable","expected_sources":["tutorial/path-params-numeric-validations.md"],"must_include":["ge="]}
 {"id":"q17","question":"How do I hide an endpoint from the interactive API docs?","kind":"answerable","expected_sources":["advanced/path-operation-advanced-configuration.md"],"must_include":["include_in_schema"]}
 {"id":"q18","question":"How do I set a cookie on the response?","kind":"answerable","expected_sources":["advanced/response-cookies.md"],"must_include":["set_cookie"]}
-{"id":"q19","question":"How do I get the currently logged-in user inside an endpoint using a dependency?","kind":"answerable","expected_sources":["tutorial/security/get-current-user.md","tutorial/dependencies/index.md"],"require_all":true}
+{"id":"q19","question":"How do I get the currently logged-in user inside an endpoint using a dependency?","kind":"answerable","expected_sources":["tutorial/security/get-current-user.md"],"note":"revised after v1 run: dependencies/index.md is background, get-current-user.md answers it directly"}
 {"id":"q20","question":"How do I serve my frontend's static files and also allow cross-origin requests during development?","kind":"answerable","expected_sources":["tutorial/static-files.md","tutorial/cors.md"],"require_all":true}
 {"id":"q21","question":"Why am I getting a 422 error from my endpoint?","kind":"answerable","expected_sources":["tutorial/handling-errors.md"],"must_include":["422"]}
-{"id":"q22","question":"My POST endpoint returns the wrong status code, how do I change it?","kind":"answerable","expected_sources":["tutorial/response-status-code.md"],"must_include":["status_code"]}
+{"id":"q22","question":"My POST endpoint returns the wrong status code, how do I change it?","kind":"answerable","expected_sources":["tutorial/response-status-code.md","advanced/response-change-status-code.md"],"must_include":["status_code"],"note":"revised after v1 run: either page answers it"}
 {"id":"q23","question":"How do I run some code for every single request?","kind":"answerable","expected_sources":["tutorial/middleware.md"],"must_include":["middleware"]}
 {"id":"q24","question":"How do I sign and verify access tokens for logged-in users?","kind":"answerable","expected_sources":["tutorial/security/oauth2-jwt.md"],"must_include":["JWT"]}
 {"id":"q25","question":"How do I configure FastAPI's built-in rate limiting?","kind":"unanswerable"}

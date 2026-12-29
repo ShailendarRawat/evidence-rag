@@ -3,9 +3,9 @@
   "model": "openai/gpt-oss-120b",
   "summary": {
     "questions": 28,
-    "correct_rate": 0.643,
-    "retrieval_hit_rate": 0.682,
-    "citation_ok_rate": 0.545,
+    "correct_rate": 0.714,
+    "retrieval_hit_rate": 0.773,
+    "citation_ok_rate": 0.636,
     "wrongly_refused_rate": 0.318,
     "correct_refusal_rate": 1.0,
     "invalid_citations": 0,
@@ -31,7 +31,17 @@
       "completion_tokens": 123,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.63
+      "seconds": 0.2,
+      "retrieved_sources": [
+        "tutorial/query-params.md",
+        "tutorial/query-params.md",
+        "tutorial/query-params-str-validations.md",
+        "tutorial/query-param-models.md"
+      ],
+      "cited_sources": [
+        "tutorial/query-params.md"
+      ],
+      "trace": []
     },
     {
       "id": "q02",
@@ -48,7 +58,19 @@
       "completion_tokens": 280,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "tutorial/security/simple-oauth2.md",
+        "tutorial/security/simple-oauth2.md",
+        "tutorial/security/simple-oauth2.md",
+        "tutorial/security/simple-oauth2.md"
+      ],
+      "cited_sources": [
+        "tutorial/security/simple-oauth2.md",
+        "tutorial/security/simple-oauth2.md",
+        "tutorial/security/simple-oauth2.md"
+      ],
+      "trace": []
     },
     {
       "id": "q03",
@@ -65,7 +87,18 @@
       "completion_tokens": 193,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "tutorial/background-tasks.md",
+        "reference/background.md",
+        "tutorial/background-tasks.md",
+        "tutorial/middleware.md"
+      ],
+      "cited_sources": [
+        "tutorial/background-tasks.md",
+        "reference/background.md"
+      ],
+      "trace": []
     },
     {
       "id": "q04",
@@ -82,7 +115,18 @@
       "completion_tokens": 212,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "tutorial/cors.md",
+        "tutorial/cors.md",
+        "tutorial/cors.md",
+        "tutorial/cors.md"
+      ],
+      "cited_sources": [
+        "tutorial/cors.md",
+        "tutorial/cors.md"
+      ],
+      "trace": []
     },
     {
       "id": "q05",
@@ -99,7 +143,15 @@
       "completion_tokens": 68,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "advanced/additional-status-codes.md",
+        "advanced/custom-response.md",
+        "tutorial/handling-errors.md",
+        "tutorial/response-status-code.md"
+      ],
+      "cited_sources": [],
+      "trace": []
     },
     {
       "id": "q06",
@@ -116,7 +168,17 @@
       "completion_tokens": 133,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "tutorial/body.md",
+        "tutorial/body-fields.md",
+        "tutorial/body.md",
+        "tutorial/body.md"
+      ],
+      "cited_sources": [
+        "tutorial/body.md"
+      ],
+      "trace": []
     },
     {
       "id": "q07",
@@ -133,7 +195,18 @@
       "completion_tokens": 218,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "tutorial/testing.md",
+        "advanced/async-tests.md",
+        "tutorial/testing.md",
+        "tutorial/testing.md"
+      ],
+      "cited_sources": [
+        "tutorial/testing.md",
+        "advanced/async-tests.md"
+      ],
+      "trace": []
     },
     {
       "id": "q08",
@@ -150,7 +223,17 @@
       "completion_tokens": 156,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "tutorial/static-files.md",
+        "reference/staticfiles.md",
+        "how-to/custom-docs-ui-assets.md",
+        "tutorial/static-files.md"
+      ],
+      "cited_sources": [
+        "tutorial/static-files.md"
+      ],
+      "trace": []
     },
     {
       "id": "q09",
@@ -167,7 +250,19 @@
       "completion_tokens": 327,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "tutorial/query-params.md",
+        "tutorial/query-params.md",
+        "tutorial/path-params-numeric-validations.md",
+        "tutorial/query-params.md"
+      ],
+      "cited_sources": [
+        "tutorial/path-params-numeric-validations.md",
+        "tutorial/query-params.md",
+        "tutorial/query-params.md"
+      ],
+      "trace": []
     },
     {
       "id": "q10",
@@ -184,7 +279,17 @@
       "completion_tokens": 249,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "deployment/docker.md",
+        "deployment/concepts.md",
+        "deployment/docker.md",
+        "deployment/https.md"
+      ],
+      "cited_sources": [
+        "deployment/docker.md"
+      ],
+      "trace": []
     },
     {
       "id": "q11",
@@ -201,7 +306,15 @@
       "completion_tokens": 30,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "tutorial/header-param-models.md",
+        "tutorial/cookie-param-models.md",
+        "virtual-environments.md",
+        "deployment/server-workers.md"
+      ],
+      "cited_sources": [],
+      "trace": []
     },
     {
       "id": "q12",
@@ -218,7 +331,15 @@
       "completion_tokens": 24,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "tutorial/first-steps.md",
+        "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+        "how-to/extending-openapi.md",
+        "index.md"
+      ],
+      "cited_sources": [],
+      "trace": []
     },
     {
       "id": "q13",
@@ -235,7 +356,17 @@
       "completion_tokens": 189,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "tutorial/security/first-steps.md",
+        "tutorial/request-files.md",
+        "tutorial/request-form-models.md",
+        "tutorial/security/first-steps.md"
+      ],
+      "cited_sources": [
+        "tutorial/request-files.md"
+      ],
+      "trace": []
     },
     {
       "id": "q14",
@@ -252,7 +383,17 @@
       "completion_tokens": 144,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "tutorial/header-params.md",
+        "advanced/using-request-directly.md",
+        "tutorial/body.md",
+        "reference/parameters.md"
+      ],
+      "cited_sources": [
+        "tutorial/header-params.md"
+      ],
+      "trace": []
     },
     {
       "id": "q15",
@@ -269,7 +410,15 @@
       "completion_tokens": 30,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "deployment/concepts.md",
+        "deployment/concepts.md",
+        "deployment/concepts.md",
+        "deployment/concepts.md"
+      ],
+      "cited_sources": [],
+      "trace": []
     },
     {
       "id": "q16",
@@ -286,7 +435,15 @@
       "completion_tokens": 48,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "tutorial/query-param-models.md",
+        "tutorial/path-params-numeric-validations.md",
+        "tutorial/response-status-code.md",
+        "advanced/request-body-limits.md"
+      ],
+      "cited_sources": [],
+      "trace": []
     },
     {
       "id": "q17",
@@ -303,7 +460,15 @@
       "completion_tokens": 38,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "how-to/conditional-openapi.md",
+        "tutorial/metadata.md",
+        "tutorial/metadata.md",
+        "tutorial/security/first-steps.md"
+      ],
+      "cited_sources": [],
+      "trace": []
     },
     {
       "id": "q18",
@@ -320,7 +485,17 @@
       "completion_tokens": 146,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "advanced/response-cookies.md",
+        "advanced/response-cookies.md",
+        "advanced/response-cookies.md",
+        "advanced/response-headers.md"
+      ],
+      "cited_sources": [
+        "advanced/response-cookies.md"
+      ],
+      "trace": []
     },
     {
       "id": "q19",
@@ -328,16 +503,26 @@
       "question": "How do I get the currently logged-in user inside an endpoint using a dependency?",
       "answer": "Create a dependency (e.g., `get_current_user`) that receives the token from `oauth2_scheme`, decodes it, and returns a user model. Then declare a parameter in the endpoint annotated with `Depends(get_current_user)`. FastAPI will inject the current user when the endpoint is called.\n\n```python\nasync def get_current_user(token: Annotated[str, Depends(oauth2_scheme)]):\n    user = fake_decode_token(token)\n    return user\n\n@app.get(\"/users/me\")\nasync def read_users_me(\n    current_user: Annotated[User, Depends(get_current_user)]\n):\n    return current_user\n```\n\nThis pattern retrieves the logged‑in user inside the endpoint via the dependency injection system. [1]",
       "refused": false,
-      "retrieval_hit": false,
-      "citation_ok": false,
+      "retrieval_hit": true,
+      "citation_ok": true,
       "keyword_ok": true,
-      "correct": false,
+      "correct": true,
       "invalid_citations": 0,
       "prompt_tokens": 1207,
       "completion_tokens": 190,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "tutorial/security/get-current-user.md",
+        "tutorial/security/simple-oauth2.md",
+        "tutorial/security/get-current-user.md",
+        "tutorial/security/get-current-user.md"
+      ],
+      "cited_sources": [
+        "tutorial/security/get-current-user.md"
+      ],
+      "trace": []
     },
     {
       "id": "q20",
@@ -354,7 +539,15 @@
       "completion_tokens": 32,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "tutorial/frontend.md",
+        "tutorial/static-files.md",
+        "tutorial/frontend.md",
+        "tutorial/frontend.md"
+      ],
+      "cited_sources": [],
+      "trace": []
     },
     {
       "id": "q21",
@@ -371,7 +564,18 @@
       "completion_tokens": 149,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "tutorial/path-params.md",
+        "tutorial/handling-errors.md",
+        "tutorial/handling-errors.md",
+        "tutorial/handling-errors.md"
+      ],
+      "cited_sources": [
+        "tutorial/path-params.md",
+        "tutorial/handling-errors.md"
+      ],
+      "trace": []
     },
     {
       "id": "q22",
@@ -379,16 +583,27 @@
       "question": "My POST endpoint returns the wrong status code, how do I change it?",
       "answer": "Set the status code you want the endpoint to return instead of the default.  \nYou can do this in two ways:\n\n1. **Declare the status code in the path‑operation decorator** – FastAPI will use that code for the response (and add it to the OpenAPI schema)【4】.  \n\n   ```python\n   from fastapi import FastAPI, status\n   from pydantic import BaseModel\n\n   app = FastAPI()\n\n   class Item(BaseModel):\n       name: str\n       description: str | None = None\n       price: float\n       tax: float | None = None\n       tags: set[str] = set()\n\n   @app.post(\"/items/\", status_code=status.HTTP_201_CREATED)   # ← set desired code\n   async def create_item(item: Item) -> Item:\n       return item\n   ```\n\n2. **Use a `Response` parameter (or a response object) inside the function** – declare `response: Response` and assign `response.status_code` to the code you need; the last assignment wins【1】.  \n\n   ```python\n   from fastapi import FastAPI, Response, status\n\n   app = FastAPI()\n\n   @app.post(\"/items/\")\n   async def create_item(item: dict, response: Response):\n       # some logic …\n       response.status_code = status.HTTP_201_CREATED   # ← change code dynamically\n       return item\n   ```\n\nEither approach will make the POST endpoint return the correct HTTP status code.",
       "refused": false,
-      "retrieval_hit": false,
-      "citation_ok": false,
+      "retrieval_hit": true,
+      "citation_ok": true,
       "keyword_ok": true,
-      "correct": false,
+      "correct": true,
       "invalid_citations": 0,
       "prompt_tokens": 1197,
       "completion_tokens": 339,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "advanced/response-change-status-code.md",
+        "advanced/response-change-status-code.md",
+        "advanced/additional-status-codes.md",
+        "tutorial/path-operation-configuration.md"
+      ],
+      "cited_sources": [
+        "tutorial/path-operation-configuration.md",
+        "advanced/response-change-status-code.md"
+      ],
+      "trace": []
     },
     {
       "id": "q23",
@@ -405,7 +620,15 @@
       "completion_tokens": 34,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "tutorial/index.md",
+        "advanced/async-tests.md",
+        "tutorial/testing.md",
+        "tutorial/index.md"
+      ],
+      "cited_sources": [],
+      "trace": []
     },
     {
       "id": "q24",
@@ -422,7 +645,15 @@
       "completion_tokens": 36,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "tutorial/security/first-steps.md",
+        "tutorial/security/oauth2-jwt.md",
+        "tutorial/security/simple-oauth2.md",
+        "tutorial/security/first-steps.md"
+      ],
+      "cited_sources": [],
+      "trace": []
     },
     {
       "id": "q25",
@@ -439,7 +670,15 @@
       "completion_tokens": 24,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "advanced/advanced-dependencies.md",
+        "advanced/advanced-dependencies.md",
+        "advanced/request-body-limits.md",
+        "fastapi-cli.md"
+      ],
+      "cited_sources": [],
+      "trace": []
     },
     {
       "id": "q26",
@@ -456,7 +695,15 @@
       "completion_tokens": 34,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "advanced/sub-applications.md",
+        "tutorial/index.md",
+        "tutorial/first-steps.md",
+        "fastapi-people.md"
+      ],
+      "cited_sources": [],
+      "trace": []
     },
     {
       "id": "q27",
@@ -473,7 +720,15 @@
       "completion_tokens": 30,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "tutorial/first-steps.md",
+        "advanced/websockets.md",
+        "advanced/websockets.md",
+        "tutorial/first-steps.md"
+      ],
+      "cited_sources": [],
+      "trace": []
     },
     {
       "id": "q28",
@@ -490,7 +745,15 @@
       "completion_tokens": 24,
       "cached": true,
       "llm_calls": 1,
-      "seconds": 0.01
+      "seconds": 0.01,
+      "retrieved_sources": [
+        "ai-development.md",
+        "editor-support.md",
+        "index.md",
+        "tutorial/index.md"
+      ],
+      "cited_sources": [],
+      "trace": []
     }
   ]
 }

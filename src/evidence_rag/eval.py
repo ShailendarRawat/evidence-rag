@@ -42,6 +42,9 @@ class Result:
     cached: bool
     llm_calls: int
     seconds: float
+    retrieved_sources: list[str]
+    cited_sources: list[str]
+    trace: list[str]
 
 
 def load_questions(path: Path = QUESTIONS_PATH) -> list[Question]:
@@ -132,6 +135,9 @@ def score(q: Question, answer: Answer, seconds: float = 0.0) -> Result:
         completion_tokens=answer.usage.completion_tokens,
         cached=answer.usage.cached,
         llm_calls=answer.llm_calls,
+        retrieved_sources=[c.source for c, _ in answer.retrieved],
+        cited_sources=[c.source for c in answer.cited],
+        trace=answer.trace,
         seconds=round(seconds, 2),
     )
 
