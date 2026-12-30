@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, Literal
@@ -13,6 +14,7 @@ from .rag import Answer, answer_question, clean_heading
 
 logger = logging.getLogger("evidence_rag")
 state: dict[str, Any] = {}
+CITATION_MARK = re.compile(r"\u3010(\d+)[^\u3011]*\u3011")
 
 
 class AskRequest(BaseModel):
@@ -34,6 +36,11 @@ class AskResponse(BaseModel):
     llm_calls: int
     prompt_tokens: int
     completion_tokens: int
+
+
+def display_text(text: str) -> str:
+    """Normalise citations to [1] and replace odd Unicode spaces and hyphens."""
+    return CITATION_MARK.sub(r"[\1]", text).replace("\u202f", " ").replace("\u2011", "-")
 
 
 @asynccontextmanager
@@ -79,7 +86,7 @@ def ask(request: AskRequest) -> AskResponse:
         if item not in sources:
             sources.append(item)
     return AskResponse(
-        answer=answer.text,
+        answer=display_text(answer.text),
         refused=answer.refused,
         mode=request.mode,
         sources=sources,

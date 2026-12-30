@@ -64,3 +64,8 @@ def test_provider_error_becomes_502_without_details(monkeypatch):
     response = client.post("/ask", json={"question": "How do I do X?"})
     assert response.status_code == 502
     assert response.json() == {"detail": "LLM provider error"}
+
+
+def test_display_text_normalises_citations_and_odd_unicode():
+    raw = "Use\u202f`None`\u30101\u2020L1-L9\u3011, non\u2011optional"
+    assert api.display_text(raw) == "Use `None`[1], non-optional"
