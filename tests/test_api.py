@@ -2,12 +2,12 @@ import pytest
 
 pytest.importorskip("fastapi")
 
-from fastapi.testclient import TestClient  # noqa: E402
+from fastapi.testclient import TestClient
 
-from evidence_rag import api  # noqa: E402
-from evidence_rag.chunker import Chunk  # noqa: E402
-from evidence_rag.llm import LLMResult  # noqa: E402
-from evidence_rag.rag import Answer  # noqa: E402
+from evidence_rag import api
+from evidence_rag.chunker import Chunk
+from evidence_rag.llm import LLMResult
+from evidence_rag.rag import Answer
 
 client = TestClient(api.app)  # not used as a context manager: model loading is skipped
 
