@@ -1,5 +1,7 @@
 # evidence-rag
 
+![CI](https://github.com/ShailendarRawat/evidence-rag/actions/workflows/ci.yml/badge.svg)
+
 Cited question answering over the FastAPI documentation, built to answer one
 question honestly: **does an agentic loop actually beat plain RAG, and what does it cost?**
 
